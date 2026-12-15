@@ -1,0 +1,25 @@
+*** Settings ***
+documentation: Hardened Spaceport Robot Framework suite configuration.
+
+*** Variables ***
+BASE_URL: http://localhost:3000
+BROWSER: chromium
+HEADLESS: false
+DEFAULT_TIMEOUT: 10s
+OUTPUT_DIR: results
+
+*** Tasks ***
+run all:
+  shell: robot -d ${OUTPUT_DIR} tests
+run smoke:
+  shell: robot -d ${OUTPUT_DIR} -i smoke tests
+run regression:
+  shell: robot -d ${OUTPUT_DIR} -i regression tests
+run auth:
+  shell: robot -d ${OUTPUT_DIR} tests/authentication_csv.robot
+run signup:
+  shell: robot -d ${OUTPUT_DIR} tests/signup_csv.robot
+run public utilities:
+  shell: robot -d ${OUTPUT_DIR} tests/public_utilities_csv.robot
+run backend blueprint:
+  shell: robot -d ${OUTPUT_DIR} -i requires-backend tests

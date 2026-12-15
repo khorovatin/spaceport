@@ -43,6 +43,17 @@ robot -d results tests/robot/tests/member_journeys.robot
 robot -d results tests/robot/tests/role_journeys.robot
 ```
 
+### Login tests
+
+Tests that log in need an existing, non-admin member account:
+
+```bash
+TEST_USERNAME=first.last TEST_PASSWORD='...' robot -d results tests/robot/tests
+```
+
+Without `TEST_USERNAME` those tests are skipped. On a fresh database, register one account
+yourself before running the signup suites, because the first registered user becomes admin.
+
 ## Notes
 
 - The suite targets a local Spaceport instance at `http://localhost:3000`; the API should also be available at port `8000`.

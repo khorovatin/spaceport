@@ -1,0 +1,2 @@
+scenario,prior_member,password,ready_to_pay,share_photo
+new_member_valid,False,TestPass123!,True,True

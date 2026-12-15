@@ -1,0 +1,7 @@
+first_name,last_name,preferred_name,email,prior_member,password,confirm_password,ready_to_pay,share_photo,scenario,expected_error
+Ava,Tester,Ava,ava.tester1@example.test,False,TestPass123!,DifferentPass123!,True,True,password_mismatch,The two password fields didn't match.
+Liam,Builder,Liam,liam.builder1@example.test,False,short1!,short1!,True,True,short_password,This password is too short.
+Emma,Sample,Em,emma.sample1@example.test,False,TestPass123!,TestPass123!,False,True,payment_not_confirmed,button_disabled
+Noah,Example,Noah,not-an-email,False,TestPass123!,TestPass123!,True,True,invalid_email_format,Enter a valid email address.
+Jason,Robot,Jason,jason.robot1@example.test,False,TestPass123!,TestPass123!,True,False,share_photo_not_checked,button_disabled
+Olivia,Returning,Liv,olivia.returning1@example.test,True,TestPass123!,TestPass123!,True,True,returning_member,button_disabled

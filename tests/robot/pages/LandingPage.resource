@@ -29,8 +29,16 @@ Guide Link Should Navigate
     Wait For Url Contains    /guide/
 
 Charts Link Should Navigate
-    Click When Ready    text=[charts]
+    Click When Ready    role=link[name="[charts]"]
     Wait For Url Contains    /charts
+    # Semantic UI headers are <div>s, not <h*>, so match the header class.
+    Wait For Elements State    css=.ui.header >> text=Charts    visible
+
+Protected Page Should Require Login
+    [Arguments]    ${path}
+    Go To    ${BASE_URL}${path}
+    Page Should Contain Text    You must login before you can do that!
+    Page Should Contain Text    Visit our login page, then try again.
 
 Gallery Requires Login Message Should Be Visible
     Page Should Contain Text    Please login

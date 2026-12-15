@@ -7,6 +7,8 @@ ${INSTRUCTOR_USERNAME}      robot.ui.instructor
 ${DIRECTOR_USERNAME}        robot.ui.director
 ${PAYMENT_MEMBER_USERNAME}  robot.ui.member
 ${ROLE_TEST_PASSWORD}       RobotOnly-LocalDev-Role!2026-Root
+${VALID_USER}               %{TEST_USERNAME=}
+${VALID_PASSWORD}           %{TEST_PASSWORD=TestPass123!}
 ${SHORT_PASSWORD}           short1!
 ${MESSAGE_TEXT}             Automated public portal smoke message
 ${VESTABOARD_TEXT}          Hello from Robot Framework

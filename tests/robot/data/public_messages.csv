@@ -1,0 +1,3 @@
+target,message,scenario
+sign_and_vestaboard,Robot smoke message one,dual_channel_message
+vestaboard_only,Robot vestaboard update,vestaboard_only_message

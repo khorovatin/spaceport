@@ -22,6 +22,12 @@ Public Messaging Areas Render
     Landing Page Should Be Visible
     Public Messaging Inputs Should Be Visible
 
+Submit Sign And Vestaboard Message
+    Go To Home Page
+    Landing Page Should Be Visible
+    Submit Sign And Vestaboard Message    ${MESSAGE_TEXT}
+    Message Submission Should Succeed
+
 Forgot Password Link Navigates
     Go To Home Page
     Landing Page Should Be Visible
@@ -66,6 +72,7 @@ Protected Account Page Links Back To Login
     Page Should Contain Text    Forgot Password
 
 Protected Cards Page Requires Login
-    Go To    ${BASE_URL}/cards
-    Page Should Contain Text    You must login before you can do that!
-    Page Should Contain Text    Visit our login page, then try again.
+    Protected Page Should Require Login    /cards
+
+Course Management Requires Authentication
+    Protected Page Should Require Login    /courses

@@ -1,0 +1,8 @@
+username,password,scenario,expected_error
+,,empty_credentials,This field is required.
+not-an-email@example.test,TestPass123!,email_instead_of_username,"Username, not email."
+ghost.user,TestPass123!,unknown_user,Username not found.
+ghostuser,TestPass123!,username_without_period,Username should have a period.
+first.last,TestPass123!,placeholder_username,"Don't literally try ""first.last"""
+ghost.user,,missing_password,This field is required.
+,TestPass123!,missing_username,Must include "username" and "password".

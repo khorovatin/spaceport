@@ -1,6 +1,8 @@
 *** Settings ***
 Library    Browser
 Library    String
+Library    ${CURDIR}/CsvDataLibrary.py
+Library    ${CURDIR}/FakerLibrary.py
 Resource   Variables.resource
 
 *** Keywords ***
@@ -61,14 +63,20 @@ Go To Home Page
     Go To    ${BASE_URL}
     Wait Until Spaceport Page Ready
 
+Reset To Logged Out Home Page
+    [Documentation]    Drops any session left by a previous test, then loads the home page.
+    Go To    ${BASE_URL}
+    LocalStorage Clear
+    Go To Home Page
+
 Wait Until Spaceport Page Ready
     Wait For Load State    domcontentloaded
     Wait For Elements State    [data-testid="home-stats-section"]    visible
 
 Wait For Url Contains
     [Arguments]    ${partial}
-    ${url}=    Get Url
-    Should Contain    ${url}    ${partial}
+    # Get Url with an assertion operator retries until the browser timeout.
+    Get Url    *=    ${partial}
 
 Click When Ready
     [Arguments]    ${selector}
@@ -83,7 +91,33 @@ Fill Text Safely
 
 Page Should Contain Text
     [Arguments]    ${text}
-    Wait For Elements State    text=${text}    visible
+    # nth=0 avoids strict-mode errors when the text appears more than once.
+    Wait For Elements State    text=${text} >> nth=0    visible
+
+Page Should Not Contain Text
+    [Arguments]    ${text}
+    Wait For Elements State    text=${text} >> nth=0    detached
+
+Run Csv Scenario Loop
+    [Documentation]    Runs ${keyword} once per CSV row. A failing row is reported
+    ...    but does not stop the remaining rows.
+    [Arguments]    ${rows}    ${keyword}
+    Should Not Be Empty    ${rows}    msg=CSV file produced no data rows.
+    FOR    ${row}    IN    @{rows}
+        Run Keyword And Continue On Failure    Run Csv Scenario    ${row}    ${keyword}
+    END
+
+Run Csv Scenario
+    [Arguments]    ${row}    ${keyword}
+    Log    Scenario: ${row}[scenario]
+    TRY
+        Run Keyword    ${keyword}    ${row}
+    EXCEPT    AS    ${error}
+        Capture Debug Artifact    failed-${row}[scenario]
+        Fail    [${row}[scenario]] ${error}
+    FINALLY
+        Reset To Logged Out Home Page
+    END
 
 Page Header Should Be
     [Arguments]    ${heading}
@@ -93,4 +127,5 @@ Page Header Should Be
 Capture Debug Artifact
     [Arguments]    ${name}=debug
     ${safe_name}=    Replace String Using Regexp    ${name}    [^A-Za-z0-9._-]    _
-    Take Screenshot    path=results/${safe_name}.png
+    # Relative filenames land in ${OUTPUT DIR}/browser/screenshot/.
+    Take Screenshot    filename=${safe_name}
